@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# App data / generated
+data/*.db
+output/*.html
+
+# Not part of the installable app
+Roberto_Vilela_Resume.pdf
+stitch_rmv_tax_filing_system/
+stitch_rmv_tax_filing_system.zip
+SETUP_MEMORYBANK/
+.rmvsystem-memory/
+.claude/

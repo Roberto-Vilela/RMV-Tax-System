@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RMV Tax Solution — Declaração federal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="side-nav">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">RMV</div>
+      <h1>RMV Tax Solution</h1>
+      <p>Tax Year <span id="sideYear">2024</span></p>
+    </div>
+    <button class="new-filing" type="button" id="newFilingBtn"><span aria-hidden="true">＋</span> Start New Filing</button>
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <button class="nav-item" type="button" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item active" type="button" data-view="filing"><span>▱</span> Filing</button>
+      <button class="nav-item" type="button" data-view="documents"><span>▱</span> Documents</button>
+      <button class="nav-item" type="button" data-view="preview"><span>▣</span> Print/Preview</button>
+    </nav>
+    <div class="side-footer">
+      <span>ⓘ &nbsp; Support</span>
+      <span>♢ &nbsp; Security</span>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <strong>RMV Tax Solution</strong>
+      <nav aria-label="Navegação rápida">
+        <button type="button" data-view="dashboard">Dashboard</button>
+        <button type="button" class="active" data-view="filing">Filing</button>
+        <button type="button" data-view="documents">Documents</button>
+        <button type="button" data-view="preview">Print/Preview</button>
+      </nav>
+      <div class="top-actions"><button type="button" id="saveExitBtn">Save &amp; Exit</button><span>♧</span><span>⚙</span><span class="avatar">RM</span></div>
+    </header>
+
+    <div class="page-shell">
+      <section class="page-heading">
+        <div><h2 id="pageTitle">Personal Information</h2><p id="pageSubtitle">Prepare your federal return securely and keep a complete copy for the official form.</p></div>
+        <span class="status-pill">DRAFT · NO E-FILE</span>
+      </section>
+      <div class="scope-notice" role="note"><strong>Preparation scope:</strong> this worksheet supports simple federal Form 1040 scenarios. Foreign income, multiple states, rental property, crypto complexity, trusts, partnerships, S corporations, AMT and amended returns require professional review.</div>
+
+      <section class="dashboard-view view-panel" hidden>
+        <div class="welcome"><div><h2>Bem-vindo de volta</h2><p>Let's get your taxes sorted quickly and securely.</p></div><div class="welcome-avatar">RM</div></div>
+        <div class="dashboard-grid">
+          <article class="white-card return-card"><div><span class="eyebrow">CURRENT RETURN</span><h3><span class="orange-icon">✓</span> <span id="dashboardYear">2024</span> Tax Return</h3><span class="progress-status">● IN PROGRESS</span><p class="card-label">Filing Progress</p><div class="progress-bars"><i></i><i></i><i></i><i></i></div><div class="progress-labels"><span>Basic Info</span><span>Income</span><span>Deductions</span><span>Review</span></div></div><button class="cta" type="button" data-view="filing">Continue Filing →</button></article>
+          <div class="dashboard-side"><article class="refund-card"><span class="eyebrow">ESTIMATED REFUND</span><strong id="dashboardRefund">$0</strong><small>ⓘ Based on current inputs</small></article><article class="white-card doc-summary"><h3>Documents <button type="button" data-view="documents">View all ›</button></h3><div class="doc-count">▧ <strong>0 Uploaded</strong><small>Forms &amp; Receipts</small></div><div class="warning">⚠ <div><strong>Document checklist</strong><p>Keep your W-2 and 1099 forms ready before reviewing.</p></div></div></article></div>
+        </div>
+      </section>
+
+      <section class="filing-view view-panel">
+        <div class="filing-progress"><div class="progress-title"><h3 id="stepTitle">Personal Information</h3><span id="stepCount">Step 1 of 5</span></div><div class="progress-track"><span id="progressFill"></span></div><div class="progress-labels" id="steps"></div></div>
+        <form id="taxForm" class="form-card">
+          <fieldset class="step" data-step="0"><legend>Basic Information</legend><div class="field-grid two"><label>Taxpayer name<input name="taxpayer_name" value="SAMPLE TAXPAYER"></label><label>Tax year<select name="year" id="year"></select></label></div><div class="field-grid two"><label>Filing status<select name="filing_status"><option value="single">Single</option><option value="married_jointly">Married filing jointly</option><option value="married_separately">Married filing separately</option><option value="head_of_household">Head of household</option><option value="qualifying_widow">Qualifying surviving spouse</option></select></label><label>State return<select name="state"><option value="none">Federal only</option><option value="MA">Massachusetts (MA)</option></select></label></div><div class="field-grid two"><label>MA residency<select name="ma_residency"><option value="resident">Full-year resident — Form 1</option><option value="part_year">Part-year — not available yet</option><option value="nonresident">Nonresident — not available yet</option></select></label><div class="secure-note">♢ &nbsp; Federal and state are calculated separately.</div></div><div class="field-grid two"><label>Filing date (late-return planning)<input type="date" name="return_filing_date"><small class="field-help">Optional. Used only to estimate penalties and interest.</small></label><label>Payment date<input type="date" name="tax_payment_date"><small class="field-help">Optional. Estimates payment-related charges.</small></label></div></fieldset>
+          <fieldset class="step" data-step="1" hidden><legend>Income</legend><p class="field-intro">Enter the amounts from your source documents. Leave fields at zero when they do not apply.</p><div class="field-grid two"><label>Wages — W-2 box 1<input type="number" name="wages" value="0" min="0" step="1"></label><label>Interest — 1099-INT<input type="number" name="interest" value="0" min="0" step="1"></label><label>Dividends — 1099-DIV<input type="number" name="dividends" value="0" min="0" step="1"></label><label data-conditional="qualified-dividends" hidden>Qualified dividends — 1099-DIV box 1b<input type="number" name="qualified_dividends" value="0" min="0" step="1"><small class="field-help">This is a subset of total dividends, not an additional amount.</small></label><label>Unemployment — 1099-G<input type="number" name="unemployment" value="0" min="0" step="1"></label><label>Retirement distributions — 1099-R<input type="number" name="retirement_distributions" value="0" min="0" step="1"></label><label>Social Security benefits — SSA-1099<input type="number" name="social_security_benefits" value="0" min="0" step="1"></label><label>Tax-exempt interest<input type="number" name="tax_exempt_interest" value="0" min="0" step="1"></label><label>Adjustments — Schedule 1<input type="number" name="adjustments" value="0" min="0" step="1"></label></div><div class="conditional-panel"><label class="check"><input type="checkbox" data-toggle="capital-gains"> I received capital gains or losses</label><div data-conditional="capital-gains" class="field-grid two" hidden><label>Short-term gain/loss — Schedule D<input type="number" name="capital_gain_short_term" value="0" step="1"></label><label>Long-term gain/loss — Schedule D<input type="number" name="capital_gain_long_term" value="0" step="1"></label></div></div><div class="conditional-panel"><label class="check"><input type="checkbox" data-toggle="self-employment"> I had self-employment income</label><div data-conditional="self-employment" hidden><label>Net business profit/loss — Schedule C<input type="number" name="self_employment_profit" value="0" step="1"></label></div></div></fieldset>
+          <fieldset class="step" data-step="2" hidden><legend>Deductions</legend><label class="check"><input type="checkbox" name="use_itemized"> Use itemized deductions (Schedule A) when higher than standard</label><div id="itemized" class="field-grid two" hidden><label>Medical expenses<input type="number" name="medical_expenses" value="0" min="0" step="1"></label><label>State/local taxes — SALT<input type="number" name="state_local_taxes" value="0" min="0" step="1"></label><label>Mortgage interest<input type="number" name="mortgage_interest" value="0" min="0" step="1"></label><label>Charitable contributions<input type="number" name="charitable" value="0" min="0" step="1"></label></div></fieldset>
+          <fieldset class="step" data-step="3" hidden><legend>Dependents, Credits &amp; Payments</legend><div class="field-grid two"><label>Qualifying children (&lt;17)<input type="number" name="qualifying_children" value="0" min="0" step="1"></label><label>Other dependents<input type="number" name="other_dependents" value="0" min="0" step="1"></label><label>Taxpayer age/blind boxes<input type="number" name="taxpayer_65_or_blind" value="0" min="0" max="2" step="1"><small class="field-help">Enter 1 for age 65+ or blindness, 2 for both.</small></label><label>Spouse age/blind boxes<input type="number" name="spouse_65_or_blind" value="0" min="0" max="2" step="1"></label><label>Federal tax withheld<input type="number" name="federal_withheld" value="0" min="0" step="1"></label><label>MA tax withheld — W-2 box 17<input type="number" name="ma_withheld" value="0" min="0" step="1"></label><label>Estimated payments<input type="number" name="estimated_payments" value="0" min="0" step="1"></label><label>Qualified education expenses — Form 8863<input type="number" name="education_expenses" value="0" min="0" step="1"></label><label>Retirement contributions — Saver's Credit<input type="number" name="retirement_contributions" value="0" min="0" step="1"></label></div></fieldset>
+          <fieldset class="step result-step" data-step="4" hidden><legend>Review &amp; Print</legend><div class="review-grid"><div id="result" class="result">Complete the sections and continue to calculate.</div><aside class="review-actions"><span class="eyebrow">FINAL ACTIONS</span><input id="saveLabel" placeholder="Return label" value="Minha declaração"><button type="button" id="saveBtn" class="cta">Save Return</button><button type="button" id="pdfBtn" class="secondary-btn">Print / Save 1040 PDF</button><button type="button" id="packetBtn" class="secondary-btn">Print / Save Complete Packet</button><button type="button" id="officialPdfBtn" class="secondary-btn">Download Official-Template 1040 (Beta)</button><p class="notice">The browser print dialog can save the preparation copy as PDF. The official-template download is beta and does not submit anything to the IRS.</p></aside></div><div id="schedules" class="schedules"></div></fieldset>
+          <div class="form-actions"><button type="button" id="prevBtn" class="text-btn" disabled>Back</button><button type="button" id="nextBtn" class="cta">Continue to Income →</button></div>
+        </form>
+      </section>
+
+      <section class="documents-view view-panel" hidden><div class="section-heading"><div><h2>Documents &amp; Uploads</h2><p>Manage required forms and supplementary files for your return.</p></div></div><div class="upload-grid"><div class="upload-box"><span class="upload-icon">♧</span><h3>Quick Capture / Upload New</h3><p>Drag and drop your tax documents here, or browse your library.<br>Accepted formats: PDF, JPG, PNG.</p><button type="button" class="cta">Browse Files</button></div><aside class="help-card"><h3>ⓘ Need Help?</h3><p>Ensure all documents are clear and legible. Keep your source documents available for the official form.</p><button type="button" class="secondary-btn">Contact Support</button></aside></div><h3 class="subheading">Required Documents Checklist</h3><div class="checklist"><div class="document-card">✓ <strong>Form W-2</strong><small>Wage and Tax Statement</small><em>Ready to enter</em></div><div class="document-card missing">▧ <strong>Form 1099-INT</strong><small>Interest Income</small><em>Required · Upload Now</em></div><div class="document-card">▧ <strong>Form 1098</strong><small>Mortgage Interest</small><em>Optional</em></div></div></section>
+
+      <section class="preview-view view-panel" hidden><div class="section-heading"><div><h2>Print &amp; Preview Return</h2><p>Review your completed Form 1040 before transferring information to the official form.</p></div><span class="ready-pill">✓ Ready to review</span></div><div class="preview-grid"><article class="white-card form-preview"><div class="preview-toolbar">⌕ &nbsp; FORM 1040 PREVIEW <span>⛶</span></div><div class="paper"><h3>U.S. INDIVIDUAL<br>INCOME TAX RETURN</h3><strong>1040</strong><div class="paper-lines"><p>1. Total amount from Form(s) W-2, box 1 <b id="previewIncome">$0</b></p><p>11. Adjusted gross income <b>—</b></p><p>12. Standard or itemized deductions <b>—</b></p><p>15. Taxable income <b>—</b></p><p>24. Total tax <b>—</b></p><p>33. Total payments <b>—</b></p></div><div class="paper-result">35a. Amount you want refunded to you. <strong id="previewRefund">$0</strong></div></div></article><aside class="preview-side"><article class="refund-card"><span class="eyebrow">ESTIMATED REFUND</span><strong id="previewAmount">$0</strong><small>Based on latest calculation</small></article><article class="white-card"><h3>Final Actions</h3><button type="button" class="cta" id="previewPdfBtn">▣ &nbsp; Print / Download PDF</button><button type="button" class="secondary-btn" data-view="filing">⌕ &nbsp; Review Details</button><button type="button" class="text-btn" data-view="filing">Save for Later</button></article></aside></div></section>
+
+      <section class="saved white-card"><div class="section-heading"><div><h2>Saved returns</h2><p>Local preparation copies available for review or printing.</p></div></div><div id="savedList" class="saved-list">—</div></section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

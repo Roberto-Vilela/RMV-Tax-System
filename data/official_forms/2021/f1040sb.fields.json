@@ -1,0 +1,538 @@
+{
+  "source": "data/official_forms/2021/f1040sb.pdf",
+  "format": "XFA",
+  "field_count": 59,
+  "fields": [
+    {
+      "index": 0,
+      "name": "Version",
+      "x": "180.34mm",
+      "y": "4.233mm",
+      "width": "22.86mm",
+      "height": "4.233mm",
+      "bind_ref": "Draft"
+    },
+    {
+      "index": 1,
+      "name": "Draft",
+      "x": "12.7mm",
+      "y": "88.9mm",
+      "width": "190.5mm",
+      "height": "88.9mm",
+      "bind_ref": null
+    },
+    {
+      "index": 2,
+      "name": "ScheduleB",
+      "x": "0mm",
+      "y": null,
+      "width": "30.48mm",
+      "height": "8.467mm",
+      "bind_ref": "Year"
+    },
+    {
+      "index": 3,
+      "name": "DeptTreasury",
+      "x": null,
+      "y": "8.467mm",
+      "width": "30.48mm",
+      "height": "8.467mm",
+      "bind_ref": "Attach"
+    },
+    {
+      "index": 4,
+      "name": "Title",
+      "x": "30.48mm",
+      "y": null,
+      "width": "129.54mm",
+      "height": "8.467mm",
+      "bind_ref": "DeptTreasury"
+    },
+    {
+      "index": 5,
+      "name": "Attach",
+      "x": "30.48mm",
+      "y": "8.467mm",
+      "width": "129.54mm",
+      "height": "0.333347in",
+      "bind_ref": "OMBNo"
+    },
+    {
+      "index": 6,
+      "name": "OMBNo",
+      "x": "160.02mm",
+      "y": null,
+      "width": "30.48mm",
+      "height": "4.233mm",
+      "bind_ref": "AttachSeq"
+    },
+    {
+      "index": 7,
+      "name": "Year",
+      "x": "160.02mm",
+      "y": "4.233mm",
+      "width": "30.48mm",
+      "height": "12.7mm",
+      "bind_ref": "Title"
+    },
+    {
+      "index": 8,
+      "name": "AttachSeq",
+      "x": "160.02mm",
+      "y": "10.583mm",
+      "width": "30.48mm",
+      "height": "6.35mm",
+      "bind_ref": "f1_1"
+    },
+    {
+      "index": 9,
+      "name": "PartI",
+      "x": null,
+      "y": null,
+      "width": "0.9in",
+      "height": "8.467mm",
+      "bind_ref": "Interest"
+    },
+    {
+      "index": 10,
+      "name": "Interest",
+      "x": null,
+      "y": "8.467mm",
+      "width": "0.9in",
+      "height": "4.233mm",
+      "bind_ref": "SeeInstructions"
+    },
+    {
+      "index": 11,
+      "name": "SeeInstructions",
+      "x": null,
+      "y": "12.7mm",
+      "width": "22.86mm",
+      "height": "80.433mm",
+      "bind_ref": "Line1"
+    },
+    {
+      "index": 12,
+      "name": "Line1",
+      "x": "35.56mm",
+      "y": "38.1mm",
+      "width": "5.08mm",
+      "height": "12.7mm",
+      "bind_ref": "ListNamePlayer"
+    },
+    {
+      "index": 13,
+      "name": "ListNamePlayer",
+      "x": "45.72mm",
+      "y": "38.1mm",
+      "width": "116.84mm",
+      "height": "12.7mm",
+      "bind_ref": "f1_3"
+    },
+    {
+      "index": 14,
+      "name": "Ln1",
+      "x": "165.1mm",
+      "y": "38.1mm",
+      "width": "7.62mm",
+      "height": "71.967mm",
+      "bind_ref": "Amount1"
+    },
+    {
+      "index": 15,
+      "name": "Amount1",
+      "x": "172.72mm",
+      "y": "38.1mm",
+      "width": "30.48mm",
+      "height": "4.233mm",
+      "bind_ref": "f1_4"
+    },
+    {
+      "index": 16,
+      "name": "Line2",
+      "x": "35.56mm",
+      "y": "110.067mm",
+      "width": "5.08mm",
+      "height": "4.233mm",
+      "bind_ref": "AddAmountsLine"
+    },
+    {
+      "index": 17,
+      "name": "AddAmountsLine",
+      "x": "45.72mm",
+      "y": "110.067mm",
+      "width": "116.84mm",
+      "height": "4.233mm",
+      "bind_ref": "Ln2"
+    },
+    {
+      "index": 18,
+      "name": "Ln2",
+      "x": "165.1mm",
+      "y": "110.067mm",
+      "width": "7.62mm",
+      "height": "4.233mm",
+      "bind_ref": "f1_31"
+    },
+    {
+      "index": 19,
+      "name": "Line3",
+      "x": "35.56mm",
+      "y": "114.3mm",
+      "width": "5.08mm",
+      "height": "8.467mm",
+      "bind_ref": "ExcludableInterest"
+    },
+    {
+      "index": 20,
+      "name": "ExcludableInterest",
+      "x": "45.72mm",
+      "y": "114.3mm",
+      "width": "116.84mm",
+      "height": "8.467mm",
+      "bind_ref": "Ln3"
+    },
+    {
+      "index": 21,
+      "name": "Ln3",
+      "x": "165.1mm",
+      "y": "114.3mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "f1_32"
+    },
+    {
+      "index": 22,
+      "name": "Line4",
+      "x": "35.56mm",
+      "y": "122.767mm",
+      "width": "5.08mm",
+      "height": "8.467mm",
+      "bind_ref": "SubtractLine3"
+    },
+    {
+      "index": 23,
+      "name": "SubtractLine3",
+      "x": "45.72mm",
+      "y": "122.767mm",
+      "width": "116.84mm",
+      "height": "8.467mm",
+      "bind_ref": "Ln4"
+    },
+    {
+      "index": 24,
+      "name": "Ln4",
+      "x": "165.1mm",
+      "y": "122.767mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "f1_33"
+    },
+    {
+      "index": 25,
+      "name": "NoteIfLine4",
+      "x": "35.56mm",
+      "y": "131.233mm",
+      "width": "129.54mm",
+      "height": "4.233mm",
+      "bind_ref": "Part2"
+    },
+    {
+      "index": 26,
+      "name": "Amount2",
+      "x": "172.72mm",
+      "y": "131.233mm",
+      "width": "30.48mm",
+      "height": "4.233mm",
+      "bind_ref": "f1_35"
+    },
+    {
+      "index": 27,
+      "name": "PartII",
+      "x": null,
+      "y": null,
+      "width": "22.86mm",
+      "height": "6.35mm",
+      "bind_ref": "OrdinaryDividends"
+    },
+    {
+      "index": 28,
+      "name": "OrdinaryDividends",
+      "x": null,
+      "y": "6.35mm",
+      "width": "0.9in",
+      "height": "10.583mm",
+      "bind_ref": "SeeInstructionsAnd"
+    },
+    {
+      "index": 29,
+      "name": "SeeInstructionsAnd",
+      "x": null,
+      "y": "16.933mm",
+      "width": "0.9in",
+      "height": "59.267mm",
+      "bind_ref": "Line5"
+    },
+    {
+      "index": 30,
+      "name": "Line5",
+      "x": "35.56mm",
+      "y": "135.467mm",
+      "width": "5.08mm",
+      "height": "4.233mm",
+      "bind_ref": "f1_34"
+    },
+    {
+      "index": 31,
+      "name": "Ln5",
+      "x": "165.1mm",
+      "y": "135.467mm",
+      "width": "7.62mm",
+      "height": "67.733mm",
+      "bind_ref": "Amount2"
+    },
+    {
+      "index": 32,
+      "name": "Line6",
+      "x": "35.56mm",
+      "y": "203.2mm",
+      "width": "5.08mm",
+      "height": "8.467mm",
+      "bind_ref": "AddAmountsLine5"
+    },
+    {
+      "index": 33,
+      "name": "AddAmountsLine5",
+      "x": "45.72mm",
+      "y": "203.2mm",
+      "width": "116.84mm",
+      "height": "8.467mm",
+      "bind_ref": "Ln6"
+    },
+    {
+      "index": 34,
+      "name": "Ln6",
+      "x": "165.1mm",
+      "y": "203.2mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "f1_66"
+    },
+    {
+      "index": 35,
+      "name": "NoteIfLine6",
+      "x": "35.56mm",
+      "y": "211.667mm",
+      "width": "167.64mm",
+      "height": "4.233mm",
+      "bind_ref": "Part3"
+    },
+    {
+      "index": 36,
+      "name": "PartIII",
+      "x": null,
+      "y": null,
+      "width": "22.86mm",
+      "height": "8.467mm",
+      "bind_ref": "ForeignAccounts"
+    },
+    {
+      "index": 37,
+      "name": "ForeignAccounts",
+      "x": null,
+      "y": "8.467mm",
+      "width": "22.86mm",
+      "height": "12.7mm",
+      "bind_ref": "Caution"
+    },
+    {
+      "index": 38,
+      "name": "Caution",
+      "x": null,
+      "y": "21.167mm",
+      "width": "22.86mm",
+      "height": "29.633mm",
+      "bind_ref": "YouMust"
+    },
+    {
+      "index": 39,
+      "name": "YouMust",
+      "x": "35.56mm",
+      "y": "215.9mm",
+      "width": "152.4mm",
+      "height": "8.467mm",
+      "bind_ref": "Line7"
+    },
+    {
+      "index": 40,
+      "name": "Yes",
+      "x": "187.96mm",
+      "y": "215.9mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "R1"
+    },
+    {
+      "index": 41,
+      "name": "No",
+      "x": "195.58mm",
+      "y": "215.9mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "R2"
+    },
+    {
+      "index": 42,
+      "name": "Line7",
+      "x": "35.56mm",
+      "y": "224.367mm",
+      "width": "5.08mm",
+      "height": "12.7mm",
+      "bind_ref": "Line7a"
+    },
+    {
+      "index": 43,
+      "name": "Line7a",
+      "x": "40.64mm",
+      "y": "224.367mm",
+      "width": "2.54mm",
+      "height": "12.7mm",
+      "bind_ref": "AtAnyTime"
+    },
+    {
+      "index": 44,
+      "name": "AtAnyTime",
+      "x": "45.72mm",
+      "y": "224.367mm",
+      "width": "139.7mm",
+      "height": "12.7mm",
+      "bind_ref": "Yes"
+    },
+    {
+      "index": 45,
+      "name": "R1",
+      "x": "187.96mm",
+      "y": "224.367mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "c1_1"
+    },
+    {
+      "index": 46,
+      "name": "R2",
+      "x": "195.58mm",
+      "y": "224.367mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "c1_1[1]"
+    },
+    {
+      "index": 47,
+      "name": "IfYes",
+      "x": "45.72mm",
+      "y": "237.067mm",
+      "width": "139.7mm",
+      "height": "12.7mm",
+      "bind_ref": "R3"
+    },
+    {
+      "index": 48,
+      "name": "R3",
+      "x": "187.96mm",
+      "y": "237.067mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "R4"
+    },
+    {
+      "index": 49,
+      "name": "R4",
+      "x": "195.58mm",
+      "y": "237.067mm",
+      "width": "7.62mm",
+      "height": "8.467mm",
+      "bind_ref": "c1_2"
+    },
+    {
+      "index": 50,
+      "name": "Line7b",
+      "x": "40.64mm",
+      "y": "249.767mm",
+      "width": "2.54mm",
+      "height": "8.467mm",
+      "bind_ref": "IfYouAreRequired"
+    },
+    {
+      "index": 51,
+      "name": "IfYouAreRequired",
+      "x": "45.72mm",
+      "y": "249.767mm",
+      "width": "139.7mm",
+      "height": "8.467mm",
+      "bind_ref": "f1_67"
+    },
+    {
+      "index": 52,
+      "name": "R5",
+      "x": "187.96mm",
+      "y": "249.767mm",
+      "width": "7.62mm",
+      "height": "12.7mm",
+      "bind_ref": "R6"
+    },
+    {
+      "index": 53,
+      "name": "R6",
+      "x": "195.58mm",
+      "y": "249.767mm",
+      "width": "7.62mm",
+      "height": "12.7mm",
+      "bind_ref": "Line8"
+    },
+    {
+      "index": 54,
+      "name": "Line8",
+      "x": "35.56mm",
+      "y": "258.233mm",
+      "width": "5.08mm",
+      "height": "8.467mm",
+      "bind_ref": "DuringDidYou"
+    },
+    {
+      "index": 55,
+      "name": "DuringDidYou",
+      "x": "45.72mm",
+      "y": "258.233mm",
+      "width": "139.7mm",
+      "height": "8.467mm",
+      "bind_ref": "c1_3"
+    },
+    {
+      "index": 56,
+      "name": "Paperwork",
+      "x": "12.7mm",
+      "y": "266.7mm",
+      "width": "99.06mm",
+      "height": "4.233mm",
+      "bind_ref": "CatNo"
+    },
+    {
+      "index": 57,
+      "name": "CatNo",
+      "x": "111.76mm",
+      "y": "266.7mm",
+      "width": "45.72mm",
+      "height": "4.233mm",
+      "bind_ref": "FormNoBottom"
+    },
+    {
+      "index": 58,
+      "name": "FormNoBottom",
+      "x": "157.48mm",
+      "y": "266.7mm",
+      "width": "45.72mm",
+      "height": "4.233mm",
+      "bind_ref": null
+    }
+  ]
+}

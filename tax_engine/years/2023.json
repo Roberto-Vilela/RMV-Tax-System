@@ -1,0 +1,371 @@
+{
+  "year": 2023,
+  "currency": "USD",
+  "source": "IRS Rev. Proc. 2022-38 / 2023 Form 1040 instructions",
+  "standard_deduction": {
+    "single": 13850,
+    "married_jointly": 27700,
+    "married_separately": 13850,
+    "head_of_household": 20800,
+    "qualifying_widow": 27700
+  },
+  "additional_standard_deduction": {
+    "aged_or_blind_single": 1850,
+    "aged_or_blind_married": 1500
+  },
+  "brackets": {
+    "single": [
+      [
+        0,
+        0.1
+      ],
+      [
+        11000,
+        0.12
+      ],
+      [
+        44725,
+        0.22
+      ],
+      [
+        95375,
+        0.24
+      ],
+      [
+        182100,
+        0.32
+      ],
+      [
+        231250,
+        0.35
+      ],
+      [
+        578125,
+        0.37
+      ]
+    ],
+    "married_jointly": [
+      [
+        0,
+        0.1
+      ],
+      [
+        22000,
+        0.12
+      ],
+      [
+        89450,
+        0.22
+      ],
+      [
+        190750,
+        0.24
+      ],
+      [
+        364200,
+        0.32
+      ],
+      [
+        462500,
+        0.35
+      ],
+      [
+        693750,
+        0.37
+      ]
+    ],
+    "married_separately": [
+      [
+        0,
+        0.1
+      ],
+      [
+        11000,
+        0.12
+      ],
+      [
+        44725,
+        0.22
+      ],
+      [
+        95375,
+        0.24
+      ],
+      [
+        182100,
+        0.32
+      ],
+      [
+        231250,
+        0.35
+      ],
+      [
+        346875,
+        0.37
+      ]
+    ],
+    "head_of_household": [
+      [
+        0,
+        0.1
+      ],
+      [
+        15700,
+        0.12
+      ],
+      [
+        59850,
+        0.22
+      ],
+      [
+        95350,
+        0.24
+      ],
+      [
+        182100,
+        0.32
+      ],
+      [
+        231250,
+        0.35
+      ],
+      [
+        578100,
+        0.37
+      ]
+    ],
+    "qualifying_widow": [
+      [
+        0,
+        0.1
+      ],
+      [
+        22000,
+        0.12
+      ],
+      [
+        89450,
+        0.22
+      ],
+      [
+        190750,
+        0.24
+      ],
+      [
+        364200,
+        0.32
+      ],
+      [
+        462500,
+        0.35
+      ],
+      [
+        693750,
+        0.37
+      ]
+    ]
+  },
+  "child_tax_credit": {
+    "per_child": 2000,
+    "other_dependent": 500,
+    "phaseout_start": {
+      "married_jointly": 400000,
+      "default": 200000
+    },
+    "phaseout_rate": 0.05
+    ,"actc_per_child": 1600
+    ,"actc_earned_income_threshold": 2500
+    ,"actc_earned_income_rate": 0.15
+  },
+  "self_employment_tax": {
+    "ss_wage_base": 160200,
+    "ss_rate": 0.124,
+    "medicare_rate": 0.029,
+    "net_earnings_factor": 0.9235
+  },
+  "capital_gains_brackets": {
+    "single": [
+      [
+        0,
+        0.0
+      ],
+      [
+        44625,
+        0.15
+      ],
+      [
+        492300,
+        0.2
+      ]
+    ],
+    "married_jointly": [
+      [
+        0,
+        0.0
+      ],
+      [
+        89250,
+        0.15
+      ],
+      [
+        553850,
+        0.2
+      ]
+    ],
+    "married_separately": [
+      [
+        0,
+        0.0
+      ],
+      [
+        44625,
+        0.15
+      ],
+      [
+        276900,
+        0.2
+      ]
+    ],
+    "head_of_household": [
+      [
+        0,
+        0.0
+      ],
+      [
+        59750,
+        0.15
+      ],
+      [
+        523050,
+        0.2
+      ]
+    ],
+    "qualifying_widow": [
+      [
+        0,
+        0.0
+      ],
+      [
+        89250,
+        0.15
+      ],
+      [
+        553850,
+        0.2
+      ]
+    ]
+  },
+  "social_security_taxability_thresholds": {
+    "single": [
+      25000,
+      34000
+    ],
+    "head_of_household": [
+      25000,
+      34000
+    ],
+    "qualifying_widow": [
+      25000,
+      34000
+    ],
+    "married_jointly": [
+      32000,
+      44000
+    ],
+    "married_separately": [
+      0,
+      0
+    ]
+  },
+  "eitc": {
+    "investment_income_limit": 11000,
+    "rate": {
+      "0": 0.0765,
+      "1": 0.34,
+      "2": 0.4,
+      "3plus": 0.45
+    },
+    "earned_income_amount": {
+      "0": 7840,
+      "1": 11750,
+      "2": 16510,
+      "3plus": 16510
+    },
+    "max_credit": {
+      "0": 600,
+      "1": 3995,
+      "2": 6604,
+      "3plus": 7430
+    },
+    "phaseout_start_single": {
+      "0": 9800,
+      "1": 21560,
+      "2": 21560,
+      "3plus": 21560
+    },
+    "phaseout_rate": {
+      "0": 0.0765,
+      "1": 0.1598,
+      "2": 0.2106,
+      "3plus": 0.2106
+    },
+    "married_jointly_phaseout_add": 6560,
+    "note": "Simplified formula approximation of the official IRS EIC table (which uses $50 income increments); not exact to the cent."
+  },
+  "education_credit": {
+    "aotc_full_amount": 2000,
+    "aotc_second_rate": 0.25,
+    "aotc_second_amount": 2000,
+    "aotc_max_credit": 2500,
+    "aotc_refundable_rate": 0.4,
+    "phaseout_start_single": 80000,
+    "phaseout_end_single": 90000,
+    "phaseout_start_married": 160000,
+    "phaseout_end_married": 180000
+  },
+  "saver_credit": {
+    "max_contribution": 2000,
+    "brackets_single": [
+      [
+        21750,
+        0.5
+      ],
+      [
+        23750,
+        0.2
+      ],
+      [
+        36500,
+        0.1
+      ]
+    ],
+    "brackets_married_jointly": [
+      [
+        43500,
+        0.5
+      ],
+      [
+        47500,
+        0.2
+      ],
+      [
+        73000,
+        0.1
+      ]
+    ],
+    "brackets_head_of_household": [
+      [
+        32625,
+        0.5
+      ],
+      [
+        35625,
+        0.2
+      ],
+      [
+        54750,
+        0.1
+      ]
+    ]
+  }
+}
