@@ -1,76 +1,76 @@
-# RMV - TAX Soluções — Tax Return (worksheet federal + MA)
+# RMV - TAX Soluções — Tax Return (federal + MA worksheet)
 
-Aplicação de preparação (*tax return worksheet*) para pessoa física (EUA), com suporte aos
-anos fiscais **2021, 2022, 2023, 2024 e 2025**. Gera uma **cópia simulada** do
-Form 1040 (marcada como *SIMULATION — NOT FOR FILING*).
+Individual (US) tax preparation app (*tax return worksheet*), supporting
+tax years **2021, 2022, 2023, 2024 and 2025**. Generates a **simulated
+copy** of Form 1040 (marked as *SIMULATION — NOT FOR FILING*).
 
-> ⚠️ **Preparação manual apenas.** O sistema não transmite ao IRS nem ao Massachusetts DOR.
-> O resultado deve ser revisado e transcrito nos formulários oficiais. A camada MA
-> atual é somente residente de ano inteiro com W-2; part-year/nonresident e casos
-> não modelados são bloqueados.
+> ⚠️ **Manual preparation only.** The system does not transmit to the IRS or
+> the Massachusetts DOR. The result must be reviewed and transcribed onto the
+> official forms. The current MA layer only supports full-year residents with
+> W-2 income; part-year/nonresident and unmodeled cases are blocked.
 
-## Estrutura
+## Structure
 
 ```
 tax_engine/
-  years/            # parâmetros fiscais por ano (JSON versionado): brackets, deduções, CTC
-  calculator.py     # motor de cálculo (Decimal, dólares inteiros)
-  config.py         # carrega e valida os anos suportados
-  forms/form1040.py # renderiza cópia simulada do 1040 em HTML (imprimível/PDF)
+  years/            # per-year tax parameters (versioned JSON): brackets, deductions, CTC
+  calculator.py     # calculation engine (Decimal, whole dollars)
+  config.py         # loads and validates supported years
+  forms/form1040.py # renders a simulated 1040 copy as HTML (printable/PDF)
 app/
-  main.py           # API FastAPI + rotas de formulário + serve o wizard
-  db.py             # persistência local em SQLite (data/returns.db) — SEM login
-  static/           # wizard web (HTML/CSS/JS): entrevista guiada em 5 passos
-demo.py             # gera exemplos em output/1040_<ano>.html
-tests/              # cobertura por ano e por regra (pytest)
+  main.py           # FastAPI API + form routes + serves the wizard
+  db.py             # local SQLite persistence (data/returns.db) — NO login
+  static/           # web wizard (HTML/CSS/JS): 5-step guided interview
+demo.py             # generates samples in output/1040_<year>.html
+tests/              # per-year and per-rule coverage (pytest)
 ```
 
-## Uso
+## Usage
 
-### App web (wizard + persistência)
+### Web app (wizard + persistence)
 
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
-# abra http://localhost:8000
+# open http://localhost:8000
 ```
 
-O wizard guia em 5 passos (básico → rendimentos → deduções → dependentes →
-resultado), salva declarações localmente e gera a cópia simulada do 1040
-("Ver / Imprimir 1040" → Ctrl+P → *Salvar como PDF*).
+The wizard guides you through 5 steps (basics → income → deductions →
+dependents → result), saves returns locally, and generates the simulated
+1040 copy ("View / Print 1040" → Ctrl+P → *Save as PDF*).
 
-> Sem autenticação neste protótipo — as declarações ficam em `data/returns.db`.
+> No authentication in this prototype — returns are stored in `data/returns.db`.
 
-### Linha de comando
+### Command line
 
 ```bash
-python3 demo.py           # gera exemplos de todos os anos em output/
-python3 demo.py 2024      # apenas 2024
-python3 -m pytest -q      # testes
+python3 demo.py           # generates samples for all years in output/
+python3 demo.py 2024      # 2024 only
+python3 -m pytest -q      # tests
 ```
 
-## API (principais rotas)
+## API (main routes)
 
-| Método | Rota | Descrição |
+| Method | Route | Description |
 |---|---|---|
-| GET | `/api/years` | anos suportados |
-| POST | `/api/compute` | calcula (sem salvar) |
-| POST | `/api/validate` | revisão pré-impressão sem salvar |
-| POST | `/api/returns` | calcula e salva |
-| GET | `/api/returns` | lista salvas |
-| GET/DELETE | `/api/returns/{id}` | obter / excluir |
-| GET | `/form/{id}` | cópia simulada do 1040 (HTML) |
-| POST | `/form/preview` | pré-visualização do 1040 sem salvar |
-| GET | `/packet/{id}` | pacote de rascunho completo (1040 + schedules) |
-| POST | `/packet/preview` | pré-visualização do pacote completo |
+| GET | `/api/years` | supported years |
+| POST | `/api/compute` | compute (without saving) |
+| POST | `/api/validate` | pre-print review without saving |
+| POST | `/api/returns` | compute and save |
+| GET | `/api/returns` | list saved returns |
+| GET/DELETE | `/api/returns/{id}` | get / delete |
+| GET | `/form/{id}` | simulated 1040 copy (HTML) |
+| POST | `/form/preview` | 1040 preview without saving |
+| GET | `/packet/{id}` | full draft packet (1040 + schedules) |
+| POST | `/packet/preview` | full packet preview |
 
-`/api/compute` também retorna a lista de **schedules exigidos** pelos dados.
-Quando `state` é `MA`, a resposta contém `state` e `late_return` separados do
-federal. As multas/juros são apenas estimativas de planejamento.
-O campo `validation` informa se os totais reconciliam, quais avisos exigem
-revisão e se o pacote pode seguir para impressão.
+`/api/compute` also returns the list of **required schedules** based on the
+data. When `state` is `MA`, the response contains `state` and `late_return`
+separate from the federal result. Penalties/interest are planning estimates
+only. The `validation` field reports whether totals reconcile, which
+warnings require review, and whether the packet is ready to print.
 
-Exemplo MA W-2:
+MA W-2 example:
 
 ```bash
 curl -s -X POST http://localhost:8765/api/compute \
@@ -78,45 +78,46 @@ curl -s -X POST http://localhost:8765/api/compute \
   -d '{"year":2024,"filing_status":"single","state":"MA","ma_residency":"resident","wages":50000,"federal_withheld":6000,"ma_withheld":3000,"return_filing_date":"2026-08-18"}'
 ```
 
-## Anexos / Schedules gerados
+## Generated attachments / schedules
 
-O pacote de rascunho (**"copiar para o formulário oficial do IRS"**) inclui o
-Form 1040 e, automaticamente, os schedules aplicáveis:
+The draft packet (**"copy onto the official IRS form"**) includes Form 1040
+and, automatically, the applicable schedules:
 
-| Schedule | Gatilho |
+| Schedule | Trigger |
 |---|---|
-| **Schedule 1** | ajustes above-the-line ou seguro-desemprego |
-| **Schedule B** | juros + dividendos > $1.500 |
-| **Schedule A** | quando a itemização supera a dedução padrão |
-| **Schedule 8812** | filhos qualificados ou outros dependentes (CTC) |
+| **Schedule 1** | above-the-line adjustments or unemployment income |
+| **Schedule B** | interest + dividends > $1,500 |
+| **Schedule A** | when itemizing exceeds the standard deduction |
+| **Schedule 8812** | qualifying children or other dependents (CTC) |
 
-Uma página de rosto lista o conteúdo do pacote e os documentos-fonte que você
-deve reunir por fora (W-2, 1099s). Tudo com marca-d'água **DRAFT — NOT FOR FILING**.
+A cover page lists the packet contents and the source documents you need to
+gather separately (W-2, 1099s). Everything is watermarked
+**DRAFT — NOT FOR FILING**.
 
-## Como calcula (escopo do protótipo)
+## How it calculates (prototype scope)
 
-- Rendimentos: salário (W-2), juros (1099-INT), dividendos ordinários (1099-DIV),
-  seguro-desemprego (1099-G).
-- Ajustes above-the-line (Schedule 1) reduzem o AGI.
-- Dedução: maior entre **standard deduction** (com adicional 65+/cego) e
-  **itemização (Schedule A)** — SALT limitado a $10k, médicas acima de 7,5% do AGI,
-  juros de hipoteca, doações.
-- Imposto: tabela progressiva por *filing status* e ano.
-- Créditos: **Child Tax Credit** + *Credit for Other Dependents* (com phaseout).
-- Resultado: refund ou amount owed vs. retenções/pagamentos.
+- Income: wages (W-2), interest (1099-INT), ordinary dividends (1099-DIV),
+  unemployment (1099-G).
+- Above-the-line adjustments (Schedule 1) reduce AGI.
+- Deduction: greater of the **standard deduction** (with 65+/blind add-on)
+  and **itemizing (Schedule A)** — SALT capped at $10k, medical above 7.5%
+  of AGI, mortgage interest, charitable donations.
+- Tax: progressive bracket table by filing status and year.
+- Credits: **Child Tax Credit** + *Credit for Other Dependents* (with phaseout).
+- Result: refund or amount owed vs. withholding/payments.
 
-## Adicionar um novo ano
+## Adding a new year
 
-Basta criar `tax_engine/years/<ano>.json` com os parâmetros oficiais daquele ano —
-nenhuma mudança de código é necessária.
+Just create `tax_engine/years/<year>.json` with that year's official
+parameters — no code changes required.
 
-## Roadmap (próximas fases)
+## Roadmap (next phases)
 
-1. ✅ Itemização (Schedule A) e ajustes above-the-line.
-2. ✅ Wizard web (entrevista guiada) + persistência local.
-3. **EITC** e créditos adicionais (exige tabelas de lookup completas por ano).
-4. Login / múltiplos usuários (adiado a pedido).
-5. Form 1/1-NR-PY, Schedule HC, créditos e regras estaduais completas de MA.
-6. Segurança de produção, autenticação, backup e revisão fiscal profissional.
-7. E-file IRS/DOR somente em projeto separado, com autorização, schemas, business rules e testes oficiais.
-```
+1. ✅ Itemizing (Schedule A) and above-the-line adjustments.
+2. ✅ Web wizard (guided interview) + local persistence.
+3. **EITC** and additional credits (requires full per-year lookup tables).
+4. Login / multi-user support (deferred by request).
+5. Form 1/1-NR-PY, Schedule HC, and complete MA state rules/credits.
+6. Production security, authentication, backup, and professional tax review.
+7. IRS/DOR e-file only as a separate project, with authorization, schemas,
+   business rules, and official certification tests.
